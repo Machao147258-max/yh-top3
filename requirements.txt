@@ -1,0 +1,23 @@
+# 某环逆向 TOP3 — 反作弊 / 反调试 · Python 依赖（脚本实测 imports）
+pyelftools>=0.29      # ELF / 重定位
+capstone>=5.0         # 反汇编（找内联 svc / 模式扫描）
+unicorn>=2.0          # Qiling 底层 CPU 模拟
+qiling>=1.4.11        # 纯原生拟真（务必源码安装）
+androguard>=4.1       # DEX / APK 解析（易盾 VMP）
+pycryptodome          # 加解密（自研 VM 密码公式验证）
+lief                  # ELF 解析/改写
+loguru                # 日志
+numpy                 # 数值
+
+# Qiling 额外依赖
+python-registry
+gevent
+multiprocess
+questionary
+windows-curses
+
+# 非 pip：
+#   IDA Pro 9.4（idat）→ ida_libtprt.py / tprt_deflat.py
+#   unidbg（JDK + Maven）→ unidbg/*.java 探针
+#   Frida（frida-tools + Node.js）→ frida_*.js
+#   Qiling rootfs → git clone qilingframework/rootfs（arm64_android）
